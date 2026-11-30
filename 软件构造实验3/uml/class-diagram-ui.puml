@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam dpi 160
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 10
+skinparam ranksep 16
+skinparam padding 3
+hide empty members
+
+package calc.ui {
+    class CalculatorFrame {
+        - engine : CalculatorEngine
+        - display : DisplayPanel
+        - keypad : KeypadPanel
+        - memoryBar : MemoryBar
+        - historyDialog : HistoryDialog
+        + clickButton(command)
+        + openHistory()
+    }
+
+    class DisplayPanel {
+        + updateDisplay(...)
+    }
+
+    class KeypadPanel {
+        + setErrorState() / getButton()
+    }
+
+    class MemoryBar {
+        + setState(...)
+    }
+
+    class HistoryDialog {
+        + refresh() / placeBeside()
+    }
+
+    class CalcButton {
+        + paintComponent()
+    }
+}
+
+CalculatorFrame *-- DisplayPanel
+CalculatorFrame *-- KeypadPanel
+CalculatorFrame *-- MemoryBar
+CalculatorFrame --> HistoryDialog : 非模态
+KeypadPanel --> CalcButton : 24 个键帽
+@enduml

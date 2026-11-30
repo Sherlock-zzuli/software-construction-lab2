@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam dpi 160
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 10
+skinparam ranksep 13
+skinparam padding 3
+hide empty members
+
+package calc.core {
+    class CalculatorEngine {
+        - entry : String
+        - accumulator : BigDecimal
+        - pendingOperator : Operator
+        - memory : BigDecimal
+        - errorState : boolean
+        + inputDigit() / inputDot()
+        + setOperator() / equals()
+        + percent() / unary()
+        + memory*() / recallHistory()
+        + getDisplayText() / getExpressionText()
+    }
+
+    enum Operator {
+        ADD
+        SUBTRACT
+        MULTIPLY
+        DIVIDE
+        + getSymbol() / apply(left, right, mc)
+    }
+
+    class NumberFormatter {
+        {static} + CONTEXT : MathContext
+        {static} + format(value) / parse(text)
+    }
+
+    class HistoryManager {
+        {static} + MAX_ENTRIES : int = 50
+        - entries : List<HistoryEntry>
+        + add(expression, result)
+        + getEntries() / clear()
+    }
+
+    class HistoryEntry {
+        - expression : String
+        - resultValue : BigDecimal
+        + getDisplayText() : String
+    }
+}
+
+CalculatorEngine --> Operator : 使用
+CalculatorEngine --> NumberFormatter : 格式化
+CalculatorEngine --> HistoryManager : 记录
+HistoryManager o-- HistoryEntry : 聚合 0..50
+HistoryEntry ..> NumberFormatter : 结果文本
+@enduml

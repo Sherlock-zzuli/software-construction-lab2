@@ -1,0 +1,6 @@
+build/
+report/*.doc
+report/*.docx
+report/*.pdf
+report/pages/
+*.class
